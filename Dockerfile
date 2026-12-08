@@ -16,8 +16,9 @@ ARG PHP_VERSION=8.5
 # Minimum acceptable php8.5-fpm package version. Bumping this both busts the
 # layer cache for the apt install below and makes the build fail if the
 # archive (or a stale cache) would ship an older, vulnerable PHP.
-# 8.5.4-0ubuntu1.5 fixes CVE-2026-109618 and CVE-2026-109619 (php2shell), USN-8948-1
-ARG PHP_FPM_MIN_VERSION=8.5.4-0ubuntu1.5
+# 8.5.4-0ubuntu1.6 fixes the PHP vulnerabilities in USN-9185-1; it carries 8.5.4-0ubuntu1.5's
+# fixes for CVE-2026-109618 and CVE-2026-109619 (php2shell), USN-8948-1
+ARG PHP_FPM_MIN_VERSION=8.5.4-0ubuntu1.6
 
 # Install packages
 RUN apt update && \
@@ -55,10 +56,10 @@ RUN apt update && \
     apt install --install-recommends --no-install-suggests --yes \
         passenger && \
     mkdir --parents /opt/nginx/build-modules && \
-    wget --directory-prefix /tmp https://github.com/openresty/headers-more-nginx-module/archive/v0.40.tar.gz && \
-    tar xzf /tmp/v0.40.tar.gz -C /opt/nginx/build-modules && \
-    passenger-install-nginx-module --auto --extra-configure-flags="--add-module=/opt/nginx/build-modules/headers-more-nginx-module-0.40" --prefix=/opt/nginx && \
-    rm --force /tmp/v0.40.tar.gz
+    wget --directory-prefix /tmp https://github.com/openresty/headers-more-nginx-module/archive/v0.42.tar.gz && \
+    tar xzf /tmp/v0.42.tar.gz -C /opt/nginx/build-modules && \
+    passenger-install-nginx-module --auto --extra-configure-flags="--add-module=/opt/nginx/build-modules/headers-more-nginx-module-0.42" --prefix=/opt/nginx && \
+    rm --force /tmp/v0.42.tar.gz
 
 # Build Passenger's Ruby native support for the image's Ruby and install it system-wide; the package ships it only for
 # Ubuntu's ruby, so otherwise each app compiles it into its own directory on first spawn (which fails if that's read-only)
