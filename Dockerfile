@@ -16,9 +16,9 @@ ARG PHP_VERSION=8.5
 # Minimum acceptable php8.5-fpm package version. Bumping this both busts the
 # layer cache for the apt install below and makes the build fail if the
 # archive (or a stale cache) would ship an older, vulnerable PHP.
-# 8.5.4-0ubuntu1.6 fixes the PHP vulnerabilities in USN-9185-1; it carries 8.5.4-0ubuntu1.5's
-# fixes for CVE-2026-109618 and CVE-2026-109619 (php2shell), USN-8948-1
-ARG PHP_FPM_MIN_VERSION=8.5.4-0ubuntu1.6
+# 8.5.4-0ubuntu1.9 includes the security fixes in USN-9888-1 and the
+# PHP-FPM regression fix from USN-9185-2.
+ARG PHP_FPM_MIN_VERSION=8.5.4-0ubuntu1.9
 
 # Install packages
 RUN apt update && \
